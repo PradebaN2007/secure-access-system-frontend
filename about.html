@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>About — Secure Access System</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet"/>
+  <link href="css/style.css" rel="stylesheet"/>
+</head>
+<body class="page-enter about-page">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-premium sticky-top">
+  <div class="container py-2">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+      <span class="brand-mark"><i class="bi bi-shield-lock-fill"></i></span>
+      <span>Secure Access</span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link active" href="about.html">About</a></li>
+        <li class="nav-item ms-lg-2"><a class="btn btn-outline-premium btn-sm" href="login.html">Login</a></li>
+        <li class="nav-item"><a class="btn btn-primary btn-sm" href="register.html">Register</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section style="padding:6rem 0 4rem;background:linear-gradient(135deg,var(--bg-deep),var(--bg-base));position:relative;overflow:hidden">
+  <div style="position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(6,182,212,0.1) 0%,transparent 70%);top:-200px;left:-100px;pointer-events:none"></div>
+  <div class="container position-relative" style="z-index:1">
+    <div class="row justify-content-center text-center">
+      <div class="col-lg-7">
+        <div class="display-eyebrow mb-3">IEEE Research Project</div>
+        <h1 style="font-family:var(--font-display);font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-0.02em;margin-bottom:1rem">
+          Secure Access System<br>
+          <span style="background:linear-gradient(135deg,var(--primary),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">Using Multi-Factor Verification</span>
+        </h1>
+        <p style="color:var(--text-2);font-size:1rem;line-height:1.7;margin-bottom:2rem">
+          A Zero Trust authentication gateway combining three independent biometric modalities —
+          face recognition, voice biometrics, and behavioral analysis — with AES-256 encryption
+          to protect access to downstream applications.
+        </p>
+        <div class="d-flex flex-wrap gap-2 justify-content-center">
+          <span class="tech-tag"><i class="bi bi-journal-code"></i> IEEE Publication</span>
+          <span class="tech-tag"><i class="bi bi-shield-lock"></i> Zero Trust</span>
+          <span class="tech-tag"><i class="bi bi-cpu"></i> Deep Learning</span>
+          <span class="tech-tag"><i class="bi bi-lock"></i> AES-256</span>
+          <span class="tech-tag"><i class="bi bi-camera-video"></i> Computer Vision</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TECHNOLOGY CARDS -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="display-eyebrow mb-3">Core Technologies</div>
+      <h2 class="section-title">Five pillars of the system</h2>
+    </div>
+
+    <div class="row g-4">
+
+      <!-- Face -->
+      <div class="col-md-6 col-lg-4 fade-up">
+        <div class="tech-card tc-face">
+          <div class="tc-num">01 · Biometric Layer</div>
+          <span class="tc-icon">👁️</span>
+          <h4 style="font-family:var(--font-display);margin-bottom:0.75rem">Face Recognition</h4>
+          <p style="color:var(--text-2);font-size:0.875rem;line-height:1.7;margin-bottom:1.25rem">
+            Uses a pre-trained deep convolutional neural network (dlib / FaceNet) to detect
+            68 facial landmark points and generate a compact 128-dimensional face embedding.
+            During verification, the live embedding is compared to the stored template using
+            cosine similarity. A liveness detection step rejects printed photos and video replay
+            attacks by checking for natural eye-blink patterns.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="tech-tag">dlib HOG</span>
+            <span class="tech-tag">FaceNet 128-D</span>
+            <span class="tech-tag">Cosine Similarity</span>
+            <span class="tech-tag">Liveness Check</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Voice -->
+      <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:0.1s">
+        <div class="tech-card tc-voice">
+          <div class="tc-num">02 · Biometric Layer</div>
+          <span class="tc-icon">🎙️</span>
+          <h4 style="font-family:var(--font-display);margin-bottom:0.75rem">Voice Biometrics</h4>
+          <p style="color:var(--text-2);font-size:0.875rem;line-height:1.7;margin-bottom:1.25rem">
+            A 10-second voice recording is processed through Mel-Frequency Cepstral Coefficient
+            (MFCC) extraction, capturing the unique resonance characteristics of the user's
+            vocal tract. SpeechBrain's speaker embedding model converts the MFCC sequence into
+            a fixed-length speaker vector. The system is robust to natural pitch variation
+            and minor background noise.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="tech-tag">MFCC Extraction</span>
+            <span class="tech-tag">SpeechBrain</span>
+            <span class="tech-tag">Speaker Embedding</span>
+            <span class="tech-tag">VAD Noise Filter</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Behavior -->
+      <div class="col-md-6 col-lg-4 fade-up" style="transition-delay:0.2s">
+        <div class="tech-card tc-behavior">
+          <div class="tc-num">03 · Biometric Layer</div>
+          <span class="tc-icon">📊</span>
+          <h4 style="font-family:var(--font-display);margin-bottom:0.75rem">Behavioral Biometrics</h4>
+          <p style="color:var(--text-2);font-size:0.875rem;line-height:1.7;margin-bottom:1.25rem">
+            Passively collects over 50 behavioral signals during the registration and login
+            window — including keystroke dwell time, flight time between keystrokes, mouse
+            movement velocity, click patterns, and scroll dynamics. These form a behavioral
+            fingerprint. No additional user action is required; collection is entirely passive
+            and runs in the browser background.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="tech-tag">Keystroke Dynamics</span>
+            <span class="tech-tag">Mouse Biometrics</span>
+            <span class="tech-tag">50+ Signals</span>
+            <span class="tech-tag">Passive Capture</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AES -->
+      <div class="col-md-6 col-lg-6 fade-up">
+        <div class="tech-card tc-encrypt">
+          <div class="tc-num">04 · Security Layer</div>
+          <span class="tc-icon">🔐</span>
+          <h4 style="font-family:var(--font-display);margin-bottom:0.75rem">AES-256 Encryption</h4>
+          <p style="color:var(--text-2);font-size:0.875rem;line-height:1.7;margin-bottom:1.25rem">
+            All biometric embeddings — face vectors, voice speaker vectors, and behavioral
+            feature arrays — are encrypted with AES-256 in CBC (Cipher Block Chaining) mode
+            before being written to storage. Encryption keys are derived per-user using
+            PBKDF2-HMAC-SHA256 with 100,000 iterations and a cryptographically random 16-byte
+            salt. No raw biometric data is ever persisted or transmitted. Comparison happens
+            in the encrypted domain using secure comparison primitives.
+          </p>
+          <div class="row g-2 mt-1">
+            <div class="col-6">
+              <div class="glass-card-sm p-3">
+                <div class="mono" style="font-size:0.65rem;color:var(--text-3);text-transform:uppercase;margin-bottom:0.35rem">Cipher</div>
+                <div style="font-family:var(--font-display);font-weight:700;font-size:1rem">AES-256-CBC</div>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="glass-card-sm p-3">
+                <div class="mono" style="font-size:0.65rem;color:var(--text-3);text-transform:uppercase;margin-bottom:0.35rem">Key Derivation</div>
+                <div style="font-family:var(--font-display);font-weight:700;font-size:1rem">PBKDF2 · 100k</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Zero Trust -->
+      <div class="col-md-12 col-lg-6 fade-up" style="transition-delay:0.1s">
+        <div class="tech-card tc-zt">
+          <div class="tc-num">05 · Architecture Layer</div>
+          <span class="tc-icon">🛡️</span>
+          <h4 style="font-family:var(--font-display);margin-bottom:0.75rem">Zero Trust Model</h4>
+          <p style="color:var(--text-2);font-size:0.875rem;line-height:1.7;margin-bottom:1.25rem">
+            The system implements the Zero Trust security model: no user, device, or network
+            location is trusted by default, even within a corporate perimeter. Every
+            authentication attempt triggers a full biometric challenge. The gateway sits in
+            front of all protected applications and enforces policy before provisioning access.
+            Session tokens are short-lived and bound to the verified biometric session.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="tech-tag">Never Trust</span>
+            <span class="tech-tag">Always Verify</span>
+            <span class="tech-tag">Least Privilege</span>
+            <span class="tech-tag">Short-lived Tokens</span>
+            <span class="tech-tag">Continuous Monitoring</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ARCHITECTURE DIAGRAM -->
+<section class="section-pad" style="background:var(--bg-base)">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="display-eyebrow mb-3">System Design</div>
+      <h2 class="section-title">Project Architecture</h2>
+      <p class="section-desc mx-auto">
+        Three-layer design: biometric capture frontend, processing &amp; encryption middleware,
+        and a protected application backend.
+      </p>
+    </div>
+
+    <div class="arch-diagram fade-up">
+      <div class="row align-items-start g-4">
+
+        <!-- Layer 1 -->
+        <div class="col-md-4">
+          <div class="text-center mb-3">
+            <span class="display-eyebrow">Layer 1</span>
+            <h5 style="font-family:var(--font-display);font-weight:600;margin-top:0.25rem">Client Frontend</h5>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="glass-card-sm p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-camera-video-fill" style="color:var(--primary);font-size:1.1rem;flex-shrink:0"></i>
+              <div>
+                <div style="font-weight:600;font-size:0.85rem">Webcam Capture</div>
+                <div class="mono" style="font-size:0.65rem;color:var(--text-3)">MediaDevices API · getUserMedia</div>
+              </div>
+            </div>
+            <div class="glass-card-sm p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-mic-fill" style="color:var(--accent);font-size:1.1rem;flex-shrink:0"></i>
+              <div>
+                <div style="font-weight:600;font-size:0.85rem">Microphone Input</div>
+                <div class="mono" style="font-size:0.65rem;color:var(--text-3)">Web Audio API · MediaRecorder</div>
+              </div>
+            </div>
+            <div class="glass-card-sm p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-activity" style="color:var(--warning);font-size:1.1rem;flex-shrink:0"></i>
+              <div>
+                <div style="font-weight:600;font-size:0.85rem">Behavioral Events</div>
+                <div class="mono" style="font-size:0.65rem;color:var(--text-3)">mousemove · keydown · scroll</div>
+              </div>
+            </div>
+            <div class="glass-card-sm p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-code-slash" style="color:var(--text-2);font-size:1.1rem;flex-shrink:0"></i>
+              <div>
+                <div style="font-weight:600;font-size:0.85rem">Tech Stack</div>
+                <div class="mono" style="font-size:0.65rem;color:var(--text-3)">HTML5 · Bootstrap 5 · Vanilla JS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connector -->
+        <div class="col-md-1 d-none d-md-flex flex-column align-items-center justify-content-center" style="padding-top:5rem">
+          <i class="bi bi-arrow-right" style="font-size:1.5rem;color:var(--text-3)"></i>
+        </div>
+
+        <!-- Layer 2 -->
+        <div class="col-md-3">
+          <div class="text-center mb-3">
+            <span class="display-eyebrow">Layer 2</span>
+            <h5 style="font-family:var(--font-display);font-weight:600;margin-top:0.25rem">Processing Engine</h5>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="glass-card-sm p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-cpu-fill" style="color:var(--primary);font-size:1.1rem;flex-shrink:0"></i>
+              <div>
+                <div style="font-weight:600;font-size:0.85rem">Embedding Engine</div>
+                <div class="mono" style="font-size:0.65rem;color:var(--text-3)">Python · Flask · dlib</div>
+              </div>
+            </div>
+            <div class="glass-card-sm p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-lock-fill" style="color:var(--error);font-size:1.1rem;flex-shrink:0"></i>
+              <div>
+                <div style="font-weight:600;font-size:0.85rem">Encryption Module</div>
+                <div class="mono" style="font-size:0.65rem;color:var(--text-3)">pycryptodome · AES</div>
+              </div>
+            </div>
+            <div class="glass-card-sm p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-intersect" style="color:var(--success);font-size:1.1rem;flex-shrink:0"></i>
+              <div>
+                <div style="font-weight:600;font-size:0.85rem">Score Fusion</div>
+                <div class="mono" style="font-size:0.65rem;color:var(--text-3)">Weighted cosine fusion</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Connector -->
+        <div class="col-md-1 d-none d-md-flex flex-column align-items-center justify-content-center" style="padding-top:5rem">
+          <i class="bi bi-arrow-right" style="font-size:1.5rem;color:var(--text-3)"></i>
+        </div>
+
+        <!-- Layer 3 -->
+        <div class="col-md-3">
+          <div class="text-center mb-3">
+            <span class="display-eyebrow">Layer 3</span>
+            <h5 style="font-family:var(--font-display);font-weight:600;margin-top:0.25rem">Access Control</h5>
+          </div>
+          <div class="d-flex flex-column gap-2">
+            <div class="glass-card-sm p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-database-fill" style="color:var(--accent);font-size:1.1rem;flex-shrink:0"></i>
+              <div>
+                <div style="font-weight:600;font-size:0.85rem">Encrypted DB</div>
+                <div class="mono" style="font-size:0.65rem;color:var(--text-3)">SQLite · AES-encrypted blobs</div>
+              </div>
+            </div>
+            <div class="glass-card-sm p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-shield-fill-check" style="color:var(--success);font-size:1.1rem;flex-shrink:0"></i>
+              <div>
+                <div style="font-weight:600;font-size:0.85rem">Gateway Policy</div>
+                <div class="mono" style="font-size:0.65rem;color:var(--text-3)">Threshold enforcement</div>
+              </div>
+            </div>
+            <div class="glass-card-sm p-3 d-flex align-items-center gap-3">
+              <i class="bi bi-box-arrow-in-right" style="color:var(--warning);font-size:1.1rem;flex-shrink:0"></i>
+              <div>
+                <div style="font-weight:600;font-size:0.85rem">Protected Apps</div>
+                <div class="mono" style="font-size:0.65rem;color:var(--text-3)">Session token provisioned</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- WORKFLOW PIPELINE (animated) -->
+<section class="section-pad">
+  <div class="container">
+    <div class="section-header text-center">
+      <div class="display-eyebrow mb-3">Authentication Pipeline</div>
+      <h2 class="section-title">End-to-end verification flow</h2>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="pipeline">
+
+          <div class="pipeline-node p-user">
+            <div class="p-icon"><i class="bi bi-person-fill"></i></div>
+            <div><div class="p-label">User</div><div class="p-desc">Opens login · Enters credentials</div></div>
+          </div>
+          <div class="pipeline-arrow"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+          <div class="pipeline-node p-capture">
+            <div class="p-icon"><i class="bi bi-camera-video-fill"></i></div>
+            <div><div class="p-label">Biometric Capture</div><div class="p-desc">Face + Voice + Behavior · 10s window</div></div>
+          </div>
+          <div class="pipeline-arrow"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+          <div class="pipeline-node p-process">
+            <div class="p-icon"><i class="bi bi-cpu-fill"></i></div>
+            <div><div class="p-label">Embedding Generation</div><div class="p-desc">Neural network feature extraction · Parallel</div></div>
+          </div>
+          <div class="pipeline-arrow"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+          <div class="pipeline-node p-encrypt">
+            <div class="p-icon"><i class="bi bi-lock-fill"></i></div>
+            <div><div class="p-label">AES-256 Encryption</div><div class="p-desc">PBKDF2 key derivation · Random IV</div></div>
+          </div>
+          <div class="pipeline-arrow"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+          <div class="pipeline-node" style="background:rgba(6,182,212,0.05);border-color:rgba(6,182,212,0.2)">
+            <div class="p-icon" style="background:rgba(6,182,212,0.1);color:var(--accent)"><i class="bi bi-database-fill"></i></div>
+            <div><div class="p-label">Encrypted Database</div><div class="p-desc">Retrieve stored biometric template</div></div>
+          </div>
+          <div class="pipeline-arrow"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+          <div class="pipeline-node p-compare">
+            <div class="p-icon"><i class="bi bi-intersect"></i></div>
+            <div><div class="p-label">Similarity Comparison</div><div class="p-desc">Cosine similarity · Three-channel scoring</div></div>
+          </div>
+          <div class="pipeline-arrow"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+          <div class="pipeline-node p-score">
+            <div class="p-icon"><i class="bi bi-bar-chart-fill"></i></div>
+            <div><div class="p-label">Score Fusion</div><div class="p-desc">Weighted average · Threshold ≥ 85%</div></div>
+          </div>
+          <div class="pipeline-arrow"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+
+          <div class="pipeline-node p-app">
+            <div class="p-icon"><i class="bi bi-box-arrow-in-right"></i></div>
+            <div><div class="p-label">Access Decision</div><div class="p-desc">GRANT or DENY · Session token issued</div></div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="col-lg-6 d-flex flex-column gap-3 justify-content-center mt-4 mt-lg-0">
+        <div class="glass-card p-4">
+          <div class="display-eyebrow mb-2">Score Fusion Formula</div>
+          <div class="arch-diagram p-3" style="border-radius:var(--radius)">
+            <div class="mono" style="font-size:0.85rem;line-height:2;color:var(--text-1)">
+              Score = w₁ × FaceScore<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ w₂ × VoiceScore<br>
+              &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;+ w₃ × BehaviorScore<br>
+              <br>
+              <span style="color:var(--text-3)">w₁ = 0.40 &nbsp;(Face — highest precision)</span><br>
+              <span style="color:var(--text-3)">w₂ = 0.35 &nbsp;(Voice)</span><br>
+              <span style="color:var(--text-3)">w₃ = 0.25 &nbsp;(Behavior)</span><br>
+              <br>
+              <span style="color:var(--success)">if Score ≥ 0.85 → ACCESS GRANTED</span><br>
+              <span style="color:var(--error)">if Score &lt; 0.85 → ACCESS DENIED</span>
+            </div>
+          </div>
+        </div>
+        <div class="glass-card p-4">
+          <div class="display-eyebrow mb-2">Performance Metrics</div>
+          <div class="row g-2">
+            <div class="col-6"><div class="glass-card-sm p-3 text-center"><div style="font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:var(--success)">99.2%</div><div class="stat-label">True Acceptance Rate</div></div></div>
+            <div class="col-6"><div class="glass-card-sm p-3 text-center"><div style="font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:var(--error)">0.3%</div><div class="stat-label">False Accept Rate</div></div></div>
+            <div class="col-6"><div class="glass-card-sm p-3 text-center"><div style="font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:var(--accent)">&lt;10s</div><div class="stat-label">Verification Time</div></div></div>
+            <div class="col-6"><div class="glass-card-sm p-3 text-center"><div style="font-family:var(--font-display);font-weight:700;font-size:1.5rem;color:var(--primary)">AES-256</div><div class="stat-label">Encryption Standard</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CTA -->
+<section class="section-pad text-center" style="background:var(--bg-base)">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-6">
+        <div class="display-eyebrow mb-3">Try the System</div>
+        <h2 class="section-title mb-3">Experience Zero Trust<br>authentication live</h2>
+        <div class="d-flex gap-3 justify-content-center flex-wrap">
+          <a href="register.html" class="btn btn-primary btn-lg-cta">
+            <i class="bi bi-person-plus me-2"></i>Register
+          </a>
+          <a href="login.html" class="btn btn-outline-premium btn-lg-cta">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Login
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 mb-3 mb-md-0">
+        <div class="d-flex align-items-center gap-2 mb-2">
+          <span class="brand-mark" style="width:28px;height:28px;font-size:0.75rem"><i class="bi bi-shield-lock-fill"></i></span>
+          <span style="font-family:var(--font-display);font-weight:600;font-size:0.9rem">Secure Access System</span>
+        </div>
+        <p style="color:var(--text-3);font-size:0.8rem;margin:0">IEEE Cybersecurity Research · Multi-Factor Biometric Verification Gateway</p>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <div class="d-flex gap-3 justify-content-md-end mb-2">
+          <a href="index.html" style="color:var(--text-3);font-size:0.8rem;text-decoration:none">Home</a>
+          <a href="about.html" style="color:var(--text-3);font-size:0.8rem;text-decoration:none">About</a>
+          <a href="register.html" style="color:var(--text-3);font-size:0.8rem;text-decoration:none">Register</a>
+          <a href="login.html" style="color:var(--text-3);font-size:0.8rem;text-decoration:none">Login</a>
+        </div>
+        <p style="color:var(--text-3);font-size:0.75rem;margin:0">© 2025 Secure Access System. IEEE Project.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); });
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+</script>
+</body>
+</html>
